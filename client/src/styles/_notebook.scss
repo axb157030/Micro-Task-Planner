@@ -44,6 +44,37 @@
     background-position: 0 1rem;
     pointer-events: none;
   }
+  /*
+  
+  ^
+  |
+**
+  What & does in SCSS
+& stands for the parent selector. &::before compiles to .notebook__page::before. Without &, you'd get a descendant selector (.notebook__page ::before), which means something different.
+
+What ::before and ::after are
+
+They create new, empty boxes inside the element (first and last child), but they aren't in your HTML. They need content: '' to exist.
+They don't modify your existing children. They add separate boxes that you style yourself.
+Why ::after isn't on the right
+
+::after means "last in content order," not "positioned at the right." 
+Because it's position: absolute, left, right, top and bottom decide where it goes, 
+not its order. Swap left: 0.9rem for right: 0.9rem and the holes move to the right edge. 
+
+-
+
+Background colors don't repeat, but background images do by default.
+background-color is a single flat fill across the whole box. There's nothing to tile.
+background-image repeats in both directions by default, because the initial value of background-repeat is repeat. This is part of the CSS spec: if you put a small PNG as a background on a large div, you'll see it tiled.
+
+Why it can look like images don't repeat
+An image only visibly tiles if it's smaller than the box. Two cases hide the tiling:
+
+A large image (bigger than the element) fills the box, so you only see one copy.
+A gradient, which has no natural size. With background-size: auto, it stretches to exactly fill the box, so there's one copy and no visible repeat.
+
+*/
 
   @include below(720px) {
     padding: 1rem 0.9rem 2rem 2.9rem;
