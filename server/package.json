@@ -1,0 +1,18 @@
+{
+  "name": "microtask-planner-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tiny local API that stores tasks and subtasks in MongoDB.",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

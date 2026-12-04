@@ -1,0 +1,276 @@
+@use 'tokens' as *;
+
+// =====================================================================
+// _modal.scss  --  pop-up windows (new task, download, settings, guide)
+// =====================================================================
+// A "modal" is a window that sits on top of the page. `.modal` is the dark
+// see-through veil; `.modal__sheet` is the paper window inside it.
+
+@keyframes veil-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-0.6deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba($ink, 0.5);
+
+  @include calm {
+    animation: veil-in 0.2s ease both;
+  }
+
+  &__sheet {
+    display: flex;
+    flex-direction: column;
+    width: min(46rem, 100%);
+    max-height: calc(100vh - 2rem);
+    background: $paper;
+    border-radius: 8px 14px 14px 8px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    // sheet of ruled paper with a margin line
+    background-image: linear-gradient(transparent #{$rule - 1px}, rgba($line, 0.35) #{$rule - 1px}, rgba($line, 0.35) $rule);
+    background-size: 100% $rule;
+
+    @include calm {
+      animation: sheet-in 0.28s ease both;
+    }
+  }
+
+  &__head {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.8rem;
+    padding: 1rem 3.5rem 0.6rem 1.25rem;
+    border-bottom: 2px solid rgba($margin, 0.55);
+
+    h2 {
+      @include hand;
+      font-size: 1.5rem;
+    }
+
+    .icon-btn {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.9rem;
+    }
+  }
+
+  &__sub {
+    margin: 0;
+    color: $ink-soft;
+    font-style: italic;
+  }
+
+  &__body {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    overflow-y: auto;
+  }
+
+  &__foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-top: 1.5px dashed rgba($ink, 0.25);
+    background: rgba($paper-deep, 0.7);
+    border-radius: 0 0 14px 8px;
+  }
+}
+
+.drafts {
+  display: grid;
+  gap: 0.75rem;
+
+  h3 {
+    @include hand;
+    font-size: 1.1rem;
+
+    small {
+      font-family: $font-body;
+      font-weight: 400;
+      color: $ink-soft;
+    }
+  }
+}
+
+.draft {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.6rem;
+  align-items: start;
+  padding: 0.7rem;
+  border-radius: $radius;
+  background: rgba($card, 0.85);
+  border: 1.5px solid rgba($ink, 0.15);
+
+  &__num {
+    display: grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    margin-top: 1.4rem;
+    border-radius: 50%;
+    background: $blue;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+}
+
+.export-range {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+
+  .form-errors {
+    grid-column: 1 / -1;
+  }
+}
+
+.export-list {
+  h3 {
+    @include hand;
+    font-size: 1.05rem;
+  }
+
+  .field__hint {
+    margin: 0.1rem 0 0.4rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.35rem;
+    max-height: 14rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-y: auto;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.5rem;
+    border-radius: 8px;
+    background: rgba($card, 0.9);
+
+    &.is-done .export-list__title {
+      text-decoration: line-through;
+      color: $ink-soft;
+    }
+  }
+
+  &__pct {
+    flex: none;
+    min-width: 1.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: $green;
+    text-align: center;
+  }
+
+  &__title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 700;
+  }
+
+  &__when {
+    color: $ink-soft;
+    font-size: 0.8rem;
+    white-space: nowrap;
+
+    @include below(560px) {
+      display: none;
+    }
+  }
+}
+
+.storage-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: $radius;
+  font-size: 0.9rem;
+
+  &.is-ok {
+    background: rgba($green, 0.12);
+    color: #2b7455;
+  }
+
+  &.is-bad {
+    background: #fff3d6;
+    color: #8a5a00;
+  }
+}
+
+.callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: $radius;
+  background: #e6f2f8;
+  border: 1.5px solid rgba($blue, 0.4);
+
+  p {
+    margin: 0;
+    flex: 1 1 14rem;
+  }
+}
+
+.conn {
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1.5px dashed rgba($ink, 0.25);
+
+  h3 {
+    @include hand;
+    font-size: 1.05rem;
+  }
+
+  .btn {
+    justify-self: start;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0.6rem;
+  }
+}

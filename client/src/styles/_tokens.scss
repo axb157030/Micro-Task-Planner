@@ -1,0 +1,55 @@
+// =====================================================================
+// _tokens.scss  --  THE PALETTE
+// =====================================================================
+// "Design tokens": every colour, font and size lives here, with a name.
+// Use the NAME ($accent) in other files, never the raw value (#d9534f).
+
+$paper: #fbf6e9;
+$paper-deep: #f3ebd6;
+$card: #fffdf7;
+$ink: #2f3a4a;
+$ink-soft: #66727f;
+$line: #a9c4dc; // notebook rule colour
+$margin: #e58c8a; // red margin line
+$accent: #d9534f; // tick marks, primary buttons
+$green: #3f9d74;
+$amber: #e8a13a;
+$blue: #3b7ea1;
+$danger: #c0392b;
+
+$tone-low: #7a9a8a;
+$tone-mid: #5b86a7;
+$tone-high: #e0903a;
+$tone-urgent: #d9534f;
+
+$font-hand: 'Segoe Print', 'Bradley Hand', 'Marker Felt', 'Chalkboard SE', 'Comic Sans MS', cursive;
+$font-body: 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+$radius: 10px;
+$rule: 32px; // height of one ruled line on the page
+
+$shadow-card: 0 1px 1px rgba($ink, 0.1), 0 6px 14px rgba($ink, 0.12);
+$shadow-lift: 0 2px 2px rgba($ink, 0.12), 0 14px 26px rgba($ink, 0.2);
+
+@mixin hand {
+  font-family: $font-hand;
+  letter-spacing: 0.01em;
+}
+
+@mixin focus-ring {
+  outline: 3px solid rgba($blue, 0.45);
+  outline-offset: 2px;
+}
+
+@mixin below($px) {
+  @media (max-width: #{$px}) {
+    @content;
+  }
+}
+
+@mixin calm {
+  // Anything animated goes through this so "reduce motion" is respected.
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}

@@ -1,0 +1,211 @@
+@use 'tokens' as *;
+
+// The page itself: ruled paper, red margin line, and a spiral binding down the left.
+
+.notebook {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+.notebook__page {
+  position: relative;
+  min-height: calc(100vh - 3rem);
+  padding: 1.5rem 1.75rem 2.5rem 5.5rem;
+  background-color: $paper;
+  // ruled lines
+  background-image: linear-gradient(transparent #{$rule - 1px}, rgba($line, 0.45) #{$rule - 1px}, rgba($line, 0.45) $rule);
+  background-size: 100% $rule;
+  border-radius: 6px 14px 14px 6px;
+  box-shadow: 0 2px 0 rgba($ink, 0.12), 0 22px 40px rgba($ink, 0.28);
+
+  // red margin line
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 4.1rem;
+    width: 2px;
+    background: rgba($margin, 0.7);
+    pointer-events: none;
+  }
+
+  // spiral holes
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0.9rem;
+    width: 1.6rem;
+    background-image: radial-gradient(circle at 50% 50%, #8d8576 0 4px, #5d574b 5px 6px, transparent 7px);
+    background-size: 1.6rem 2.6rem;
+    background-position: 0 1rem;
+    pointer-events: none;
+  }
+
+  @include below(720px) {
+    padding: 1rem 0.9rem 2rem 2.9rem;
+
+    &::before {
+      left: 2.2rem;
+    }
+
+    &::after {
+      left: 0.3rem;
+      width: 1.3rem;
+      background-size: 1.3rem 2.6rem;
+    }
+  }
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.brand {
+  @include hand;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 1.9rem;
+  color: $ink;
+
+  svg {
+    align-self: center;
+    color: $accent;
+  }
+
+  small {
+    font-family: $font-body;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: $ink-soft;
+    font-style: italic;
+  }
+
+  @include below(560px) {
+    font-size: 1.5rem;
+
+    small {
+      display: none;
+    }
+  }
+}
+
+.topbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.1rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba($card, 0.85);
+  border-radius: $radius;
+  box-shadow: 0 1px 0 rgba($ink, 0.12);
+}
+
+.toolbar__item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  select {
+    width: auto;
+  }
+
+  > span {
+    color: $ink-soft;
+    font-size: 0.85rem;
+  }
+}
+
+.stage {
+  min-height: 14rem;
+}
+
+.loading,
+.empty {
+  text-align: center;
+  color: $ink-soft;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 3rem 1rem;
+  background: rgba($card, 0.8);
+  border: 2px dashed rgba($ink, 0.25);
+  border-radius: 16px;
+
+  svg {
+    font-size: 2.6rem;
+    color: $blue;
+  }
+
+  h2 {
+    @include hand;
+    font-size: 1.6rem;
+    color: $ink;
+  }
+
+  p {
+    margin: 0 0 0.5rem;
+    max-width: 30ch;
+  }
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin-bottom: 1rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: $radius;
+  background: #fff3d6;
+  border: 1.5px solid rgba($amber, 0.7);
+
+  > svg {
+    font-size: 1.3rem;
+    color: $amber;
+    flex: none;
+  }
+
+  p {
+    margin: 0;
+    flex: 1 1 18rem;
+  }
+
+  em {
+    color: $danger;
+  }
+
+  &--info {
+    background: #e6f2f8;
+    border-color: rgba($blue, 0.5);
+
+    > svg {
+      color: $blue;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+}

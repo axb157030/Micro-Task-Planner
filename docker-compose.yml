@@ -1,0 +1,50 @@
+# One command starts everything locally:   docker compose up --build
+# Then open http://localhost:8080
+#
+# Everything is free and local: official MongoDB image, no accounts, no cloud services.
+# Nothing here is a secret. Ports are published to 127.0.0.1 only (this computer).
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: ${DB_NAME:-microtask_planner}
+    volumes:
+      - planner-data:/data/db
+      - ./mongo-init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:${MONGO_PORT:-27017}:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  api:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    environment:
+      MONGO_HOST: mongo
+      MONGO_PORT: 27017
+      DB_NAME: ${DB_NAME:-microtask_planner}
+      TASKS_COLLECTION: ${TASKS_COLLECTION:-tasks}
+      SUBTASKS_COLLECTION: ${SUBTASKS_COLLECTION:-subtasks}
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: client/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
+    depends_on:
+      - api
+
+volumes:
+  planner-data:

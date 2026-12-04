@@ -1,0 +1,247 @@
+@use 'tokens' as *;
+
+// ---------------------------------------------------------------- deck
+// A fanned deck on a desk: all cards visible at once, each tilted a touch.
+// Hover straightens and lifts one card.
+
+.deck {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1.6rem 1.3rem;
+  padding: 0.75rem 0.25rem;
+
+  .card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transform: rotate(var(--tilt));
+
+    &:nth-child(4n + 1) {
+      --tilt: -1.1deg;
+    }
+
+    &:nth-child(4n + 2) {
+      --tilt: 0.8deg;
+    }
+
+    &:nth-child(4n + 3) {
+      --tilt: -0.5deg;
+    }
+
+    &:nth-child(4n) {
+      --tilt: 1.3deg;
+    }
+
+    &:hover,
+    &:focus-within {
+      --tilt: 0deg;
+      transform: translateY(-6px);
+      box-shadow: $shadow-lift;
+      z-index: 2;
+    }
+  }
+}
+
+// --------------------------------------------------------------- board
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+
+  @include below(980px) {
+    grid-template-columns: 1fr;
+  }
+
+  &__col {
+    padding: 0.6rem;
+    border-radius: 12px;
+    background: rgba($paper-deep, 0.8);
+    border-top: 5px solid $tone-mid;
+
+    &--doing {
+      border-top-color: $amber;
+    }
+
+    &--done {
+      border-top-color: $green;
+    }
+  }
+
+  &__title {
+    @include hand;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.7rem;
+    font-size: 1.15rem;
+  }
+
+  &__count {
+    min-width: 1.6rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: $ink;
+    color: #fff;
+    font-family: $font-body;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  &__cards {
+    display: grid;
+    gap: 1rem;
+  }
+
+  &__empty {
+    margin: 0;
+    padding: 1rem;
+    text-align: center;
+    color: $ink-soft;
+    font-style: italic;
+  }
+}
+
+// ---------------------------------------------------------------- week
+// A CSS-grid week: seven day columns, each holding its daily tasks
+// with their micro-steps nested inside.
+
+.week {
+  display: grid;
+  gap: 1rem;
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__label {
+    @include hand;
+    min-width: 12rem;
+    text-align: center;
+    font-size: 1.3rem;
+  }
+
+  &__hint {
+    margin-left: auto;
+    color: $ink-soft;
+    font-size: 0.82rem;
+    font-style: italic;
+  }
+
+  // THE CALENDAR GRID. `repeat(7, minmax(0, 1fr))` means "7 equal columns".
+  // `minmax(0, 1fr)` stops a long title from stretching a column.
+  // The @include below(...) lines are RESPONSIVE: on narrower screens the
+  // 7 columns become 4, then 2, then 1, so it stays readable on a phone.
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.6rem;
+    align-items: start;
+
+    @include below(1200px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @include below(820px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include below(520px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.day {
+  min-height: 9rem;
+  padding: 0.4rem;
+  border-radius: 12px;
+  background: rgba($paper-deep, 0.75);
+  border: 1.5px solid rgba($ink, 0.12);
+
+  &.is-today {
+    background: rgba(#fff3d6, 0.85);
+    border-color: $amber;
+    box-shadow: 0 0 0 2px rgba($amber, 0.3);
+
+    .day__num {
+      background: $accent;
+      color: #fff;
+    }
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    padding: 0 0.2rem;
+  }
+
+  &__wd {
+    @include hand;
+    font-size: 1rem;
+  }
+
+  &__num {
+    min-width: 1.9rem;
+    padding: 0.05rem 0.35rem;
+    border-radius: 999px;
+    background: rgba($ink, 0.1);
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  &__cards {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  &__empty {
+    margin: 0;
+    text-align: center;
+    color: rgba($ink, 0.3);
+  }
+
+  // slimmer cards inside a day column
+  .card--week {
+    padding: 0.9rem 0.6rem 0.4rem;
+    gap: 0.35rem;
+
+    .card__title {
+      font-size: 1rem;
+    }
+
+    .micro-list {
+      padding-left: 0.35rem;
+    }
+  }
+}
+
+.tray {
+  padding: 0.7rem;
+  border-radius: 12px;
+  background: rgba($paper-deep, 0.75);
+  border: 1.5px dashed rgba($ink, 0.25);
+
+  &__title {
+    @include hand;
+    margin-bottom: 0.6rem;
+    font-size: 1.15rem;
+
+    small {
+      font-family: $font-body;
+      font-weight: 400;
+      color: $ink-soft;
+    }
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 0.9rem;
+  }
+}

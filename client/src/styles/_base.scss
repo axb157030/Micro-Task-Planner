@@ -1,0 +1,90 @@
+@use 'tokens' as *;
+
+// =====================================================================
+// _base.scss  --  the starting rules for the whole page
+// =====================================================================
+// `@use 'tokens' as *` loads our shared colors and sizes (variables like
+// $ink and $paper). SCSS TIP: change a color ONCE in _tokens.scss and the
+// whole app updates. Never type a color code twice.
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: $font-body;
+  font-size: 15px;
+  line-height: 1.45;
+  color: $ink;
+  // a desk surface behind the notebook
+  background-color: #cdbf9f;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+code {
+  background: rgba($ink, 0.08);
+  padding: 0 0.3em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 1.5px solid rgba($ink, 0.25);
+  border-radius: 8px;
+  background: #fff;
+
+  &:focus {
+    border-color: $blue;
+  }
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type='checkbox'] {
+  width: auto;
+}

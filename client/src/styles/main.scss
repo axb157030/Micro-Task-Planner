@@ -1,0 +1,24 @@
+// =====================================================================
+// main.scss  --  THE ONE STYLE FILE THE APP LOADS (see src/main.jsx)
+// =====================================================================
+// It just pulls the other pieces together, in this order:
+//   base (page basics) -> notebook (the paper) -> controls (buttons, chips)
+//   -> cards -> views (week/deck/board) -> modal (windows)
+//   -> storage (database tab bar + guide window)
+@use 'base';
+@use 'notebook';
+@use 'controls';
+@use 'cards';
+@use 'views';
+@use 'modal';
+@use 'storage';
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

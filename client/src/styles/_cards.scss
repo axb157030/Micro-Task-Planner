@@ -1,0 +1,378 @@
+@use 'tokens' as *;
+
+// Task cards, micro-steps, the Plan B line, and the animated progress ring.
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(var(--tilt, 0deg)) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--tilt, 0deg)) scale(1);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sparkle {
+  0% {
+    transform: rotate(calc(var(--i) * 60deg)) translateY(-14px) scaleY(0);
+    opacity: 1;
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: rotate(calc(var(--i) * 60deg)) translateY(-32px) scaleY(1);
+    opacity: 0;
+  }
+}
+
+@keyframes halo {
+  0% {
+    box-shadow: 0 0 0 0 rgba($green, 0.5);
+  }
+
+  100% {
+    box-shadow: 0 0 0 14px rgba($green, 0);
+  }
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-2px);
+  }
+
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+.card {
+  --tilt: 0deg;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.1rem 1rem 0.6rem;
+  background: $card;
+  border-radius: 4px 4px 10px 10px;
+  box-shadow: $shadow-card;
+  // a thin coloured spine on the left, like a card index tab
+  border-left: 5px solid $tone-mid;
+
+  @include calm {
+    // "backwards" (not "both") so the finished animation doesn't pin the transform and block hover
+    animation: card-in 0.4s ease backwards;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+
+  &.is-done {
+    border-left-color: $green;
+
+    .card__title {
+      color: $ink-soft;
+      text-decoration: line-through;
+      text-decoration-color: rgba($green, 0.7);
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  &.is-overdue {
+    border-left-color: $danger;
+  }
+
+  &__tape {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 64px;
+    height: 18px;
+    margin-left: -32px;
+    background: rgba($amber, 0.45);
+    transform: rotate(-2deg);
+    box-shadow: 0 1px 2px rgba($ink, 0.15);
+    pointer-events: none;
+  }
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+
+  &__titles {
+    min-width: 0;
+    flex: 1;
+  }
+
+  &__title {
+    @include hand;
+    font-size: 1.15rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.3rem;
+  }
+
+  &__desc,
+  &__notes {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  &__notes {
+    padding: 0.3rem 0.5rem;
+    background: rgba($amber, 0.16);
+    border-radius: 6px;
+    color: $ink-soft;
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: auto;
+    padding-top: 0.35rem;
+    border-top: 1px dashed rgba($ink, 0.2);
+  }
+
+  &__spacer {
+    flex: 1;
+  }
+
+  &__added {
+    margin-right: 0.3rem;
+    color: $ink-soft;
+    font-size: 0.74rem;
+    font-style: italic;
+  }
+}
+
+// ---- micro-steps (nested inside the big task)
+
+.micro-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.2rem 0 0;
+  padding: 0.5rem 0 0.2rem 0.6rem;
+  list-style: none;
+  border-left: 2px dotted rgba($ink, 0.3);
+}
+
+.micro {
+  padding: 0.4rem 0.5rem;
+  border-radius: 8px;
+  background: rgba($paper, 0.75);
+
+  &__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  &__main {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  &__title {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  &__desc,
+  &__notes {
+    font-size: 0.84rem;
+    color: $ink-soft;
+  }
+
+  &__actions {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+  }
+
+  &.is-done .micro__title {
+    color: $ink-soft;
+    text-decoration: line-through;
+  }
+}
+
+// ---- Plan B
+
+.backup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.3rem 0 0;
+  padding: 0.3rem 0.5rem;
+  border: 1.5px dashed rgba($amber, 0.8);
+  border-radius: 8px;
+  background: rgba(#fff3d6, 0.55);
+  font-size: 0.84rem;
+
+  .tick {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  &__icon {
+    color: $amber;
+    flex: none;
+  }
+
+  &__text {
+    flex: 1 1 8rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    em {
+      color: $ink-soft;
+    }
+  }
+
+  &__flag {
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    background: $danger;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  &.is-needed:not(.is-done) {
+    border-style: solid;
+    border-color: $danger;
+    background: rgba($danger, 0.08);
+
+    @include calm {
+      animation: nudge 0.5s ease 2;
+    }
+  }
+
+  &.is-done .backup__text {
+    text-decoration: line-through;
+    color: $ink-soft;
+  }
+}
+
+// ---- progress ring
+
+.ring {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+
+  svg {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__track {
+    fill: #fff;
+    stroke: rgba($ink, 0.12);
+    stroke-width: 5;
+  }
+
+  &__arc {
+    fill: none;
+    stroke-width: 5;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  &__center {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  &__pct {
+    @include hand;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: $ink;
+  }
+
+  &__check {
+    font-size: 1.35rem;
+    stroke-width: 3.5;
+    color: $green;
+  }
+
+  &.is-done {
+    @include calm {
+      animation: halo 1.2s ease-out 1;
+    }
+
+    .ring__check {
+      @include calm {
+        animation: pop 0.5s ease both;
+      }
+    }
+  }
+
+  &__sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    i {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 3px;
+      height: 9px;
+      margin: -4px 0 0 -1.5px;
+      border-radius: 2px;
+      background: $amber;
+      opacity: 0;
+      transform-origin: center;
+
+      @include calm {
+        animation: sparkle 0.9s ease-out 1;
+      }
+    }
+  }
+}

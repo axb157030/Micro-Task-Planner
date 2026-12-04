@@ -1,0 +1,335 @@
+@use 'tokens' as *;
+
+// Buttons, chips, ticks, segmented switches, form fields.
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  border: 1.5px solid rgba($ink, 0.3);
+  border-radius: 999px;
+  background: $card;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba($ink, 0.18);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
+
+  &--primary {
+    background: $accent;
+    border-color: $accent;
+    color: #fff;
+  }
+
+  &--ghost {
+    background: transparent;
+  }
+
+  &--danger {
+    background: $danger;
+    border-color: $danger;
+    color: #fff;
+  }
+
+  &--tiny {
+    padding: 0.25rem 0.65rem;
+    font-size: 0.82rem;
+  }
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: $ink-soft;
+  transition: background 0.12s ease, color 0.12s ease, transform 0.12s ease;
+
+  &:hover:not(:disabled) {
+    background: rgba($ink, 0.1);
+    color: $ink;
+  }
+
+  &--danger:hover:not(:disabled) {
+    background: rgba($danger, 0.14);
+    color: $danger;
+  }
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1.5px solid rgba($ink, 0.3);
+  border-radius: 999px;
+  overflow: hidden;
+  background: $card;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.85rem;
+    border: 0;
+    background: transparent;
+    font-weight: 600;
+
+    & + button {
+      border-left: 1.5px solid rgba($ink, 0.2);
+    }
+
+    &.is-on {
+      background: $ink;
+      color: #fff;
+    }
+  }
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+// ---- chips
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: rgba($ink, 0.07);
+  font-size: 0.78rem;
+  color: $ink-soft;
+  white-space: nowrap;
+
+  &--overdue {
+    background: rgba($danger, 0.13);
+    color: $danger;
+  }
+
+  &--priority {
+    font-weight: 700;
+    color: #fff;
+  }
+
+  &--low {
+    background: $tone-low;
+  }
+
+  &--mid {
+    background: $tone-mid;
+  }
+
+  &--high {
+    background: $tone-high;
+  }
+
+  &--urgent {
+    background: $tone-urgent;
+  }
+}
+
+// ---- round tick box
+
+.tick {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  border: 2px solid rgba($ink, 0.5);
+  border-radius: 50%;
+  background: #fff;
+  color: transparent;
+  transition: background 0.15s ease, border-color 0.15s ease;
+
+  svg {
+    stroke-width: 3.5;
+    transform: scale(0.4);
+    transition: transform 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
+  }
+
+  &:hover:not(:disabled) {
+    border-color: $green;
+  }
+
+  &.is-checked {
+    background: $green;
+    border-color: $green;
+    color: #fff;
+
+    svg {
+      transform: scale(1);
+    }
+  }
+}
+
+// ---- form fields
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: $ink-soft;
+  }
+
+  &--title input {
+    @include hand;
+    font-size: 1.15rem;
+  }
+
+  &__hint {
+    color: $ink-soft;
+    font-size: 0.8rem;
+  }
+}
+
+.fields,
+.fields__details {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.fields__details {
+  margin-top: 0.85rem;
+}
+
+.fold {
+  summary {
+    cursor: pointer;
+    color: $blue;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+}
+
+.priority-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  select {
+    width: auto;
+    min-width: 8rem;
+  }
+}
+
+.dateparts {
+  margin: 0;
+  padding: 0.6rem 0.75rem 0.7rem;
+  border: 1.5px dashed rgba($ink, 0.3);
+  border-radius: $radius;
+  background: rgba($card, 0.7);
+
+  legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0 0.4rem;
+    font-weight: 700;
+    color: $ink-soft;
+    font-size: 0.85rem;
+  }
+}
+
+.dateparts__row {
+  display: grid;
+  grid-template-columns: 1.3fr 1.3fr 1fr 1fr 1fr;
+  gap: 0.4rem;
+
+  @include below(520px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.dateparts__part {
+  display: grid;
+  gap: 0.15rem;
+
+  span {
+    font-size: 0.72rem;
+    color: $ink-soft;
+  }
+
+  select {
+    padding: 0.35rem 0.3rem;
+  }
+}
+
+.dateparts__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.dateparts__preview {
+  font-size: 0.84rem;
+
+  &.is-empty {
+    color: $ink-soft;
+    font-style: italic;
+  }
+}
+
+.dateparts__buttons {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.backup-box {
+  padding: 0.6rem 0.75rem;
+  border: 1.5px dashed rgba($amber, 0.8);
+  border-radius: $radius;
+  background: rgba(#fff3d6, 0.6);
+
+  &__fields {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+  }
+}
+
+.form-errors {
+  margin: 0;
+  padding: 0.6rem 0.9rem 0.6rem 1.8rem;
+  border-radius: $radius;
+  background: rgba($danger, 0.1);
+  border: 1.5px solid rgba($danger, 0.5);
+  color: $danger;
+  font-size: 0.88rem;
+}
+
+.form-ok {
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  border-radius: $radius;
+  background: rgba($green, 0.12);
+  border: 1.5px solid rgba($green, 0.5);
+  color: #2b7455;
+}

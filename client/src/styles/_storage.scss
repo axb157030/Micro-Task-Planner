@@ -1,0 +1,156 @@
+@use 'tokens' as *;
+
+// =====================================================================
+// _storage.scss  --  styles for the NEW parts of the app
+// =====================================================================
+// 1. .storebar   the "Use database / Session only" tab bar
+// 2. .doc        the "How it works" guide window (rendered from Markdown)
+//
+// SCSS TIP: "&__line" inside ".storebar" means ".storebar__line".
+// That naming style is called BEM (Block__Element--Modifier). It keeps
+// class names predictable, so you can find any style from the HTML.
+
+// ---------------------------------------------------------------- 1. storebar
+
+.storebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin: 0.75rem 0 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid rgba($ink, 0.25);
+  border-radius: $radius;
+  background: rgba($card, 0.9);
+
+  // COLOR = STATE. Green means the database is in use. Amber means
+  // "careful, nothing is being saved to the database".
+  &.is-db {
+    border-color: rgba($green, 0.7);
+    background: rgba($green, 0.1);
+  }
+
+  &.is-session {
+    border-color: rgba($amber, 0.8);
+    background: #fff3d6;
+  }
+
+  &__line {
+    flex: 1 1 18rem;
+    margin: 0;
+    font-size: 0.95rem;
+
+    // the task counter turns red when you are close to the limit
+    b.is-near {
+      color: $danger;
+    }
+  }
+
+  &__ok {
+    color: $green;
+    vertical-align: -0.15em;
+  }
+
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+}
+
+// ---------------------------------------------------------------- 2. guide window
+
+// A wider sheet, because the guide has more to read.
+.modal__sheet--wide {
+  width: min(54rem, 100%);
+}
+
+.doc {
+  font-size: 1.02rem;
+  line-height: 1.65;
+
+  h2,
+  h3,
+  h4 {
+    @include hand;
+    margin: 1.4rem 0 0.4rem;
+  }
+
+  h2 {
+    font-size: 1.55rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  h4 {
+    font-size: 1.05rem;
+  }
+
+  p,
+  ul,
+  ol {
+    margin: 0.5rem 0;
+  }
+
+  li {
+    margin: 0.3rem 0;
+  }
+
+  // a sub-item (indented in the .md file): pushed right, with a hollow bullet
+  .doc__sub {
+    margin-left: 1.4rem;
+    list-style: circle;
+    font-size: 0.97em;
+  }
+
+  // **bold** = a yellow highlighter stroke, so main points jump out
+  strong {
+    background: linear-gradient(transparent 55%, rgba($amber, 0.4) 55%);
+  }
+
+  pre {
+    margin: 0.7rem 0;
+    padding: 0.7rem 0.9rem;
+    overflow-x: auto;
+    border-radius: 8px;
+    background: rgba($ink, 0.08);
+    font-size: 0.85rem;
+    line-height: 1.4;
+
+    code {
+      padding: 0;
+      background: none;
+    }
+  }
+
+  hr {
+    margin: 1.4rem 0;
+    border: 0;
+    border-top: 2px dashed rgba($ink, 0.25);
+  }
+
+  // The highlighted box. Used for "MUST KNOW" and "REMEMBER" parts.
+  &__box {
+    margin: 1rem 0;
+    padding: 0.7rem 1rem;
+    border: 2px solid $amber;
+    border-left-width: 10px;
+    border-radius: $radius;
+    background: #fff3d6;
+
+    // the first heading inside a box doesn't need the usual top gap
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    li {
+      font-size: 1.08rem;
+    }
+  }
+}
